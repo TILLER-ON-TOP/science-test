@@ -1,1 +1,21 @@
-<textarea rows="4" cols="30" placeholder="type here!">Editable default text</textarea>
+<div id="quiz-box">
+  <p><strong>Question:</strong> What does HTML stand for?</p>
+  <input type="text" id="user-answer" placeholder="Type your answer...">
+  <button onclick="checkAnswer()">Submit</button>
+  <p id="feedback"></p>
+</div>
+
+<script>
+  function checkAnswer() {
+    const input = document.getElementById("user-answer").value.trim().toLowerCase();
+    const feedback = document.getElementById("feedback");
+
+    if (input === "hypertext markup language") {
+      feedback.textContent = "Correct!";
+      feedback.style.color = "green";
+    } else {
+      feedback.textContent = "Try again.";
+      feedback.style.color = "red";
+    }
+  }
+</script>
