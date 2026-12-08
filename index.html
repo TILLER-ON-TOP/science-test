@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Q&A Mechanic</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #f4f4f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: white;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 420px;
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 1.25rem;
+      color: #222;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 0.65rem;
+      margin: 0.75rem 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+      box-sizing: border-box;
+    }
+    button {
+      background-color: #2ea44f;
+      color: white;
+      border: none;
+      padding: 0.65rem 1.2rem;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      width: 100%;
+    }
+    button:hover {
+      background-color: #2c974b;
+    }
+    .feedback {
+      margin-top: 1rem;
+      font-weight: 600;
+      min-height: 1.5rem;
+    }
+    .correct { color: #1a7f37; }
+    .wrong { color: #cf222e; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div id="quiz-box">
+      <p id="progress">Question 1 of 3</p>
+      <h2 id="question-text">Loading question...</h2>
+      <input type="text" id="answer-input" placeholder="Type your answer here..." autocomplete="off">
+      <button id="submit-btn">Submit Answer</button>
+      <div id="feedback" class="feedback"></div>
+    </div>
+
+    <div id="result-box" class="hidden">
+      <h2>Quiz Complete!</h2>
+      <p id="score-text"></p>
+      <button id="restart-btn">Try Again</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "What command creates a new local Git repository?",
+        answer: "git init"
+      },
+      {
+        question: "What file lists files that Git should ignore?",
+        answer: ".gitignore"
+      },
+      {
+        question: "What command uploads local commits to a remote repository?",
+        answer: "git push"
+      }
+    ];
+
+    let currentIndex = 0;
+    let score = 0;
+    let awaitingNext = false;
+
+    const progressEl = document.getElementById("progress");
+    const questionEl = document.getElementById("question-text");
+    const inputEl = document.getElementById("answer-input");
+    const submitBtn = document.getElementById("submit-btn");
+    const feedbackEl = document.getElementById("feedback");
+    const quizBox = document.getElementById("quiz-box");
+    const resultBox = document.getElementById("result-box");
+    const scoreText = document.getElementById("score-text");
+    const restartBtn = document.getElementById("restart-btn");
+
+    function loadQuestion() {
+      awaitingNext = false;
+      const current = questions[currentIndex];
+      progressEl.textContent = `Question ${currentIndex + 1} of ${questions.length}`;
+      questionEl.textContent = current.question;
+      inputEl.value = "";
+      inputEl.disabled = false;
+      feedbackEl.textContent = "";
+      feedbackEl.className = "feedback";
+      submitBtn.textContent = "Submit Answer";
+      inputEl.focus();
+    }
+
+    function handleAction() {
+      if (awaitingNext) {
+        currentIndex++;
+        if (currentIndex < questions.length) {
+          loadQuestion();
+        } else {
+          showResults();
+        }
+        return;
+      }
+
+      const userAnswer = inputEl.value.trim().toLowerCase();
+      const correctAnswer = questions[currentIndex].answer.trim().toLowerCase();
+
+      if (!userAnswer) return;
+
+      inputEl.disabled = true;
+      awaitingNext = true;
+      submitBtn.textContent = currentIndex < questions.length - 1 ? "Next Question" : "See Results";
+
+      if (userAnswer === correctAnswer) {
+        score++;
+        feedbackEl.textContent = "Correct!";
+        feedbackEl.className = "feedback correct";
+      } else {
+        feedbackEl.textContent = `Wrong. The answer is: ${questions[currentIndex].answer}`;
+        feedbackEl.className = "feedback wrong";
+      }
+    }
+
+    function showResults() {
+      quizBox.classList.add("hidden");
+      resultBox.classList.remove("hidden");
+      scoreText.textContent = `You scored ${score} out of ${questions.length}.`;
+    }
+
+    submitBtn.addEventListener("click", handleAction);
+    inputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") handleAction();
+    });
+
+    restartBtn.addEventListener("click", () => {
+      currentIndex = 0;
+      score = 0;
+      resultBox.classList.add("hidden");
+      quizBox.classList.remove("hidden");
+      loadQuestion();
+    });
+
+    loadQuestion();
+  </script>
+
+</body>
+</html>
