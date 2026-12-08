@@ -19,3 +19,15 @@
     }
   }
 </script>
+
+<audio id="morse" src="morse.wav"></audio>
+
+<button onclick="playAudio()">Play Sound</button>
+
+<script>
+  function playAudio() {
+    const audio = document.getElementById("morse");
+    audio.currentTime = 0; // Restarts sound if clicked repeatedly
+    audio.play();
+  }
+</script>
