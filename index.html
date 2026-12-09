@@ -1,3 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Centered Text Box</title>
+  <style>
+    .center-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh; /* Centers vertically on the full screen */
+    }
+
+    textarea {
+      width: 350px;
+      height: 150px;
+      padding: 12px;
+      font-size: 16px;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      resize: both; /* Lets the user drag to resize the box */
+    }
+  </style>
+</head>
+<body>
+
+  <div class="center-container">
+    <textarea placeholder="Type your text here...">Default editable text</textarea>
+  </div>
+
+</body>
+</html>
+
+
 <div id="quiz-box">
   <p><strong>Question:</strong> hi :3</p>
   <input type="text" id="user-answer" placeholder="Type your answer...">
